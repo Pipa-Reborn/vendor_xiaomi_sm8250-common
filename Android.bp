@@ -402,7 +402,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/libC2D2.so",
             ],
             shared_libs: [
-                "libgsl",
+                "libgsl_c2d",
                 "libcutils",
                 "libutils",
                 "libc++",
@@ -670,7 +670,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/libc2d30_bltlib.so",
             ],
             shared_libs: [
-                "libgsl",
+                "libgsl_c2d",
                 "libcutils",
                 "libutils",
                 "libc++",
@@ -695,7 +695,6 @@ cc_prebuilt_library_shared {
         },
     },
     compile_multilib: "both",
-    check_elf_files: false,
     prefer: true,
     soc_specific: true,
 }
@@ -16150,6 +16149,35 @@ cc_prebuilt_library_shared {
         },
     },
     compile_multilib: "both",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libgsl_c2d",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/vendor/lib/libgsl_c2d.so",
+            ],
+            shared_libs: [
+                "libcutils",
+                "liblog",
+                "libz",
+                "libsync",
+                "libion_heaps",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "32",
     prefer: true,
     soc_specific: true,
 }
